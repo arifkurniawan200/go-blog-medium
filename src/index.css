@@ -3,217 +3,194 @@
 @tailwind utilities;
 
 @layer base {
-  html {
-    scroll-behavior: smooth;
+  :root {
+    --hue: 214;
+    --radius: 12px;
+    --text-wordmark: clamp(3.25rem, 9vw, 6.25rem);
+
+    --bg: #FAF9F7;
+    --surface: #FFFFFF;
+    --surface-2: #F3F1EC;
+    --fg: #141413;
+    --fg-muted: #5C5B57;
+    --border: rgba(20, 20, 19, 0.12);
+    --border-strong: rgba(20, 20, 19, 0.24);
+    --accent: oklch(0.54 0.18 var(--hue));
+    --accent-soft: oklch(0.95 0.04 var(--hue));
+    --accent-fg: #FFFFFF;
   }
 
-  section {
-    scroll-margin-top: 136px;
+  :root.dark {
+    --bg: #0E1014;
+    --surface: #151820;
+    --surface-2: #1B1F29;
+    --fg: #F2F1EC;
+    --fg-muted: #9D9C96;
+    --border: rgba(242, 241, 236, 0.11);
+    --border-strong: rgba(242, 241, 236, 0.24);
+    --accent: oklch(0.72 0.16 var(--hue));
+    --accent-soft: oklch(0.24 0.05 var(--hue));
+    --accent-fg: #0E1014;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg);
+    color: var(--fg);
   }
 
   body {
-    font-family: 'Nunito', 'Inter', system-ui, sans-serif;
-    background-color: #5C94FC;
-    color: #1A1C2C;
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: var(--bg);
+    color: var(--fg);
+    transition: background-color 220ms ease, color 220ms ease;
     overflow-x: hidden;
   }
 
-  /* High-visibility keyboard focus ring (WCAG AA+) */
+  section {
+    scroll-margin-top: 84px;
+  }
+
   :focus-visible {
-    outline: 3px solid #FBD000;
+    outline: 2px solid var(--accent);
     outline-offset: 3px;
-    border-radius: 8px;
+    border-radius: 6px;
   }
 }
 
-@layer components {
-  .toon-panel {
-    @apply bg-white/95 border-[3px] border-mario-ink rounded-2xl shadow-toon backdrop-blur-sm;
-  }
-
-  .toon-btn {
-    @apply inline-flex items-center justify-center gap-2 min-h-[44px] min-w-[44px] px-5 py-2.5
-      font-arcade text-xs sm:text-sm font-bold tracking-wide
-      border-[3px] border-mario-ink rounded-xl shadow-toon-sm
-      transition-transform duration-150 select-none cursor-pointer
-      hover:-translate-y-0.5 active:translate-y-1 active:shadow-toon-press;
-  }
-
-  .toon-btn-red {
-    @apply toon-btn bg-mario-red text-white hover:bg-[#F33531];
-  }
-
-  .toon-btn-gold {
-    @apply toon-btn bg-mario-coin text-mario-ink hover:bg-[#FFE03D];
-  }
-
-  .toon-btn-green {
-    @apply toon-btn bg-mario-pipe text-white hover:bg-[#0EC20E];
-  }
-
-  .toon-btn-white {
-    @apply toon-btn bg-white text-mario-ink hover:bg-slate-50;
-  }
-
-  .pixel-text-shadow {
-    text-shadow: 3px 3px 0px #1A1C2C;
-  }
-
-  .pixel-text-shadow-sm {
-    text-shadow: 2px 2px 0px #1A1C2C;
-  }
-
-  /* Subtle brick mortar pattern */
-  .brick-pattern {
-    background-color: #C84C0C;
-    background-image:
-      linear-gradient(90deg, rgba(26, 28, 44, 0.28) 2px, transparent 2px),
-      linear-gradient(rgba(26, 28, 44, 0.28) 2px, transparent 2px);
-    background-size: 36px 20px;
-  }
-
-  /* Classic pipe vertical sheen */
-  .pipe-sheen {
-    background: linear-gradient(
-      90deg,
-      #007300 0%,
-      #00A800 18%,
-      #5BE84F 34%,
-      #00A800 58%,
-      #007300 100%
-    );
-  }
+/* WIRE X-Ray Mode (hipuku.dev signature) */
+.wire-mode * {
+  outline: 1px dashed var(--accent) !important;
+  outline-offset: -1px;
 }
 
-@keyframes rainbowGlow {
-  0% { box-shadow: 0 0 24px #E52521, inset 0 0 12px rgba(251, 208, 0, 0.45); }
-  25% { box-shadow: 0 0 28px #FBD000, inset 0 0 12px rgba(0, 168, 0, 0.45); }
-  50% { box-shadow: 0 0 28px #00A800, inset 0 0 12px rgba(92, 148, 252, 0.45); }
-  75% { box-shadow: 0 0 28px #5C94FC, inset 0 0 12px rgba(229, 37, 33, 0.45); }
-  100% { box-shadow: 0 0 24px #E52521, inset 0 0 12px rgba(251, 208, 0, 0.45); }
+.tabular {
+  font-variant-numeric: tabular-nums;
 }
 
-.star-power-active {
-  animation: rainbowGlow 0.9s linear infinite;
+/* Interactive Wordmark Letters */
+.letter-hue {
+  display: inline-block;
+  transition:
+    transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 220ms ease;
+  cursor: pointer;
 }
 
-@keyframes coinPop {
-  0% { transform: translateY(0) scale(0.7); opacity: 1; }
-  50% { transform: translateY(-48px) scale(1.2); opacity: 1; }
-  100% { transform: translateY(-76px) scale(0.8); opacity: 0; }
+.letter-hue:hover {
+  transform: translateY(-7px) scale(1.04);
 }
 
-.animate-coin-pop {
-  animation: coinPop 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-@keyframes floatCloud {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-8px); }
-}
-
-.animate-float-cloud {
-  animation: floatCloud 5s ease-in-out infinite;
-}
-
-@keyframes cloudDrift {
-  0% { transform: translateX(0px) translateY(0px); }
-  50% { transform: translateX(26px) translateY(-7px); }
-  100% { transform: translateX(0px) translateY(0px); }
-}
-
-.animate-cloud-drift {
-  animation: cloudDrift 12s ease-in-out infinite;
-}
-
-@keyframes blockBob {
-  0%, 100% { transform: translateY(0px) rotate(0deg); }
-  50% { transform: translateY(-6px) rotate(-1.5deg); }
-}
-
-.animate-block-bob {
-  animation: blockBob 2.2s ease-in-out infinite;
-}
-
-@keyframes coinSpin3D {
-  0% { transform: perspective(360px) rotateY(0deg); }
-  50% { transform: perspective(360px) rotateY(180deg); }
-  100% { transform: perspective(360px) rotateY(360deg); }
-}
-
-.animate-coin-spin {
-  animation: coinSpin3D 3.6s linear infinite;
-  transform-style: preserve-3d;
-}
-
-.animate-coin-spin-fast {
-  animation: coinSpin3D 0.65s linear infinite;
-  transform-style: preserve-3d;
-}
-
-@keyframes shimmerSweep {
-  0% { transform: translateX(-140%) skewX(-20deg); }
-  100% { transform: translateX(240%) skewX(-20deg); }
-}
-
-.toon-shimmer {
+/* Kinetic Navigation Link Echo */
+.kinetic-nav-item {
   position: relative;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.3rem;
   overflow: hidden;
 }
 
-.toon-shimmer::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  width: 45%;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(255, 255, 255, 0.45),
-    transparent
-  );
-  transform: translateX(-140%) skewX(-20deg);
-  animation: shimmerSweep 3.2s ease-in-out infinite;
-  pointer-events: none;
+.kinetic-nav-item .nav-text {
+  display: inline-block;
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), color 180ms ease;
 }
 
-@keyframes flagWave {
-  0%, 100% { transform: rotate(0deg) scale(1); }
-  25% { transform: rotate(-16deg) scale(1.12); }
-  55% { transform: rotate(14deg) scale(1.15); }
-  80% { transform: rotate(-8deg) scale(1.06); }
+.kinetic-nav-item:hover .nav-text {
+  transform: translateY(-2px);
+  color: var(--accent);
 }
 
-.animate-flag-wave {
-  animation: flagWave 0.65s ease-in-out 2;
-  transform-origin: bottom left;
+/* Smooth CSS Grid Accordion for Experience Tasks (Hover + Click/Pin) */
+.task-drawer {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 340ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 260ms ease;
 }
 
-@keyframes pulseRing {
-  0% { box-shadow: 0 0 0 0 rgba(251, 208, 0, 0.75), 4px 4px 0px #1A1C2C; }
-  70% { box-shadow: 0 0 0 14px rgba(251, 208, 0, 0), 4px 4px 0px #1A1C2C; }
-  100% { box-shadow: 0 0 0 0 rgba(251, 208, 0, 0), 4px 4px 0px #1A1C2C; }
+.task-drawer-inner {
+  overflow: hidden;
 }
 
-.animate-pulse-ring {
-  animation: pulseRing 2s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+.job-card.is-open .task-drawer {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  .job-card:hover .task-drawer,
+  .job-card:focus-within .task-drawer {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+}
+
+/* Subtle staggered reveal for task bullets when opened */
+.task-item {
+  transform: translateY(6px);
+  opacity: 0;
+  transition:
+    transform 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 260ms ease;
+}
+
+.job-card.is-open .task-item {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  .job-card:hover .task-item,
+  .job-card:focus-within .task-item {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Pure SVG System Flow Packet Animation */
+@keyframes packetFlow {
+  0% {
+    stroke-dashoffset: 24;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.flow-line {
+  stroke-dasharray: 6 6;
+  animation: packetFlow 1.05s linear infinite;
+}
+
+/* Subtle Entrance Fade */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUp 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  .animate-float-cloud,
-  .animate-cloud-drift,
-  .animate-block-bob,
-  .animate-coin-spin,
-  .animate-coin-spin-fast,
-  .animate-flag-wave,
-  .animate-pulse-ring,
-  .star-power-active {
+  .letter-hue,
+  .kinetic-nav-item .nav-text,
+  .task-drawer,
+  .task-item,
+  .flow-line,
+  .animate-fade-up {
     animation: none !important;
-  }
-  .toon-shimmer::after {
-    display: none;
+    transition: none !important;
   }
 }
